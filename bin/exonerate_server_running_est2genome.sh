@@ -273,7 +273,7 @@ if [ -d "$rundir/split" ]; then
 else
 	mkdir -p $rundir/split
 	cd $rundir/split
-	fasta_splitter.pl -i $opt_i -n $opt_n -p $opt_p
+	fasta_splitter.pl -i $opt_i -n $opt_n -p $opt_p --nodesc
 fi
 
 
