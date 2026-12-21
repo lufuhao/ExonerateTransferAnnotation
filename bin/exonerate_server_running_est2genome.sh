@@ -50,7 +50,8 @@ Options:
   -s    Skip server setup
           * Will diable -g -m options
           fasta2esd -s FALSE -f \$opt_g -o \$opt_p.esd
-          esd2esi \$opt_p.esd \$opt_p.esi --memorylimit \$opt_m
+          esd2esi \$opt_p.esd \$opt_p.esi --memorylimit \$opt_m [--translate]
+              # protein2genome needs '--translate'
           nohup exonerate-server \$opt_p.esi --port \$opt_r  &
   -x    close server
   -k    Keep temporary file
@@ -304,7 +305,7 @@ done
 
 
 if [ $opt_x -eq 1 ]; then
-	pidnum=$(ps -ef | grep 'exonerate-server' | grep "port $opt_r" | perl -ne 'BEGIN{@pros=();} chomp; @arr=split(/\s+/); if ($arr[1] =~ /^\d+$/) {push (@pros, $arr[1]);} END {if (scalar(@pros)==1) {print $pros[0], "\n ";}}')
+	pidnum=$(ps -ef | grep 'exonerate-server' | grep "port $opt_r" | perl -ne 'BEGIN{@pros=();} chomp; @arr=split(/\s+/); if ($arr[1] =~ /^\d+$/) {push (@pros, $arr[1]);} END {if (scalar(@pros)==1) {print $pros[0], "\n";}}')
 	if [ ${#pidnum[@]} -eq 1 ] && [[ "${pidnum[0]}" =~ [0-9]+ ]]; then
 		kill ${pidnum[0]}
 	fi
