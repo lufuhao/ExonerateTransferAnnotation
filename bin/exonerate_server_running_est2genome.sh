@@ -20,7 +20,7 @@ echo "ProgName: $ProgramName"
 
 $0 --- running exonerate in server mode
 
-Version: 20261124
+Version: 20261221
 
 Requirements:
   Linux: perl, grep
@@ -42,7 +42,7 @@ Options:
   -o    Final output (Default: \$prefix.EXONERATE_OUT)
   -n    Seqeunce number to split for each fasta file (Default: 5000)
   -e    Exenonerate --percent option (Default: 70)
-  -d    Mode: [est2genome], coding2genome, cdna2genome
+  -d    Mode: [est2genome], coding2genome, cdna2genome, protein2genome
   -p    Output prefix (Default: "MyExonerate")
   -m    Memory limit (MB) (Default: 1024)
   -b    -bestn [INT] for exonerate [10]
@@ -74,6 +74,12 @@ echo -e "\n#########\n${ProgramName} Program initializing ...\n###########\n"
 
 
 #################### Initializing ###################################
+###     ungapped ungapped:trans
+###    affine:global affine:bestfit affine:local affine:overlap
+###    est2genome ner protein2dna protein2genome
+###    protein2dna:bestfit protein2genome:bestfit
+###    coding2coding coding2genome cdna2genome genome2genome
+
 opt_i=""
 opt_g=""
 opt_n=5000
@@ -214,7 +220,7 @@ elif [ -z "$opt_o" ]; then
 	echo "${ProgramName}Error: invalid final output specified by '-o'" >&2;
 	echo "                     using default -o : $opt_o" >&2;
 fi
-if [ "$opt_d" == "est2genome" ] || [ "$opt_d" == "coding2genome" ] || [ "$opt_d" =="cdna2genome" ]; then
+if [ "$opt_d" == "est2genome" ] || [ "$opt_d" == "coding2genome" ] || [ "$opt_d" =="cdna2genome" ] || [ "$opt_d" =="protein2genome" ]; then
 	echo "Info: exonerate run mode $opt_d"
 else
 	echo "Error: unknown exonerate run mode $opt_d" >&2
