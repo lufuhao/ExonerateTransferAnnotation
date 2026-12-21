@@ -220,7 +220,7 @@ elif [ -z "$opt_o" ]; then
 	echo "${ProgramName}Error: invalid final output specified by '-o'" >&2;
 	echo "                     using default -o : $opt_o" >&2;
 fi
-if [ "$opt_d" == "est2genome" ] || [ "$opt_d" == "coding2genome" ] || [ "$opt_d" =="cdna2genome" ] || [ "$opt_d" =="protein2genome" ]; then
+if [ "$opt_d" == "est2genome" ] || [ "$opt_d" == "coding2genome" ] || [ "$opt_d" == "cdna2genome" ] || [ "$opt_d" == "protein2genome" ]; then
 	echo "Info: exonerate run mode $opt_d"
 else
 	echo "Error: unknown exonerate run mode $opt_d" >&2
